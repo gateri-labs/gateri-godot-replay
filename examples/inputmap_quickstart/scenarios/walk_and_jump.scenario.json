@@ -1,0 +1,16 @@
+{
+	"schema_version": 1,
+	"uuid": "5d1f6a52-3c1b-4a8e-9b6e-0f7a2c4d8e01",
+	"name": "walk_and_jump",
+	"origin": "project",
+	"runner_version": 1,
+	"clock": {"base_physics_ticks": 60, "gameplay_scale": 1.0, "preserve_precision": true},
+	"seed": 1,
+	"limits": {"max_duration_s": 6.0, "pre_roll_s": 0.1, "post_roll_s": 0.1},
+	"actors": [{"id": "player", "role": "player", "actor_kind": "player", "team": "player", "behavior": "scripted"}],
+	"tracks": [{"actor": "player", "blocks": [
+		{"id": "a1", "kind": "set_axis", "channel": "move", "vector": [1.0, 0.0], "duration_s": 0.5},
+		{"id": "a2", "kind": "hold", "channel": "jump", "duration_s": 0.1},
+		{"id": "a3", "kind": "wait", "duration_s": 0.6}
+	]}]
+}

@@ -1,0 +1,82 @@
+{
+	"schema_version": 1,
+	"uuid": "5c2e7d14-93a8-4b6f-8e21-7a0d4f3b9c62",
+	"name": "Bare menu",
+	"description": "A menu navigated with ui_down and ui_accept.",
+	"tags": [
+		"bare"
+	],
+	"origin": "builtin",
+	"source_uuid": "",
+	"created_utc": "2000-01-01 00:00:00",
+	"modified_utc": "2000-01-01 00:00:00",
+	"runner_version": 1,
+	"stage": {
+		"preset": "none",
+		"options": {}
+	},
+	"clock": {
+		"base_physics_ticks": 60,
+		"gameplay_scale": 1.0,
+		"preserve_precision": true
+	},
+	"seed": 1,
+	"limits": {
+		"max_duration_s": 4.0,
+		"pre_roll_s": 0.1,
+		"post_roll_s": 0.1
+	},
+	"loadout": {},
+	"input_policy": {},
+	"actors": [
+		{
+			"id": "menu",
+			"role": "player",
+			"actor_kind": "menu",
+			"team": "player",
+			"behavior": "scripted",
+			"transform": {
+				"position": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"yaw_deg": 0.0
+			}
+		}
+	],
+	"tracks": [
+		{
+			"actor": "menu",
+			"blocks": [
+				{
+					"id": "a1",
+					"kind": "wait",
+					"duration_s": 0.2
+				},
+				{
+					"id": "a2",
+					"kind": "tap",
+					"channel": "down"
+				},
+				{
+					"id": "a3",
+					"kind": "wait",
+					"duration_s": 0.1
+				},
+				{
+					"id": "a4",
+					"kind": "tap",
+					"channel": "accept"
+				},
+				{
+					"id": "a5",
+					"kind": "wait",
+					"duration_s": 0.2
+				}
+			]
+		}
+	],
+	"cameras": {},
+	"expectations": []
+}

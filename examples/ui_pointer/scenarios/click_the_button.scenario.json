@@ -1,0 +1,32 @@
+{
+	"schema_version": 2,
+	"uuid": "5d2c7e41-90ab-4c36-8f15-3b7a1e64d208",
+	"name": "click_the_button",
+	"origin": "project",
+	"runner_version": 2,
+	"clock": {
+		"base_physics_ticks": 60,
+		"gameplay_scale": 1.0,
+		"preserve_precision": true
+	},
+	"seed": 1,
+	"limits": {
+		"max_duration_s": 6.0,
+		"pre_roll_s": 0.1,
+		"post_roll_s": 0.1
+	},
+	"actors": [
+		{
+			"id": "ui",
+			"role": "player",
+			"actor_kind": "pointer",
+			"team": "player",
+			"behavior": "scripted"
+		}
+	],
+	"tracks": [{"actor": "ui", "blocks": [
+		{"id": "first", "kind": "click", "channel": "pointer", "target": "count_button"},
+		{"id": "second", "kind": "click", "channel": "pointer", "target": "count_button", "count": 2},
+		{"id": "settle", "kind": "wait", "duration_s": 0.3}
+	]}]
+}

@@ -1,0 +1,31 @@
+{
+	"schema_version": 1,
+	"uuid": "8b4c0d21-63ef-4a7b-9d32-2f1e6c7b8a03",
+	"name": "wall_clock",
+	"origin": "project",
+	"runner_version": 1,
+	"clock": {
+		"base_physics_ticks": 60,
+		"gameplay_scale": 1.0,
+		"preserve_precision": true
+	},
+	"seed": 1,
+	"limits": {
+		"max_duration_s": 6.0,
+		"pre_roll_s": 0.1,
+		"post_roll_s": 0.1
+	},
+	"actors": [
+		{
+			"id": "player",
+			"role": "player",
+			"actor_kind": "wall_clock",
+			"team": "player",
+			"behavior": "scripted"
+		}
+	],
+	"tracks": [{"actor": "player", "blocks": [
+		{"id": "a1", "kind": "set_axis", "channel": "move", "vector": [1.0, 0.0], "duration_s": 0.5},
+		{"id": "a3", "kind": "wait", "duration_s": 0.6}
+	]}]
+}

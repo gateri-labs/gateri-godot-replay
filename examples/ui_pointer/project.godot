@@ -1,0 +1,22 @@
+; A game driven by the mouse, recorded and replayed (see README.md).
+config_version=5
+
+[application]
+
+config/name="UI Pointer"
+config/features=PackedStringArray("4.7")
+
+[display]
+
+window/size/viewport_width=320
+window/size/viewport_height=180
+
+[gateri_replay]
+
+host_scene="res://host/host.tscn"
+proof/artifact_root="user://artifacts"
+store/project_root="res://scenarios"
+
+[physics]
+
+common/physics_ticks_per_second=60

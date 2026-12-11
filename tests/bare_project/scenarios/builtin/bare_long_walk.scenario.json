@@ -1,0 +1,87 @@
+{
+	"schema_version": 1,
+	"uuid": "5c1d9e72-3b84-4f06-8a1e-7d2c64b0f3a9",
+	"name": "Bare long walk",
+	"description": "One point walks right, waits past the 60 s Basic take limit, then walks left.",
+	"tags": [
+		"bare"
+	],
+	"origin": "builtin",
+	"source_uuid": "",
+	"created_utc": "2000-01-01 00:00:00",
+	"modified_utc": "2000-01-01 00:00:00",
+	"runner_version": 1,
+	"stage": {
+		"preset": "none",
+		"options": {}
+	},
+	"clock": {
+		"base_physics_ticks": 60,
+		"gameplay_scale": 1.0,
+		"preserve_precision": true
+	},
+	"seed": 1,
+	"limits": {
+		"max_duration_s": 80.0,
+		"pre_roll_s": 0.1,
+		"post_roll_s": 0.1
+	},
+	"loadout": {},
+	"input_policy": {},
+	"actors": [
+		{
+			"id": "walker",
+			"role": "player",
+			"actor_kind": "walker",
+			"team": "player",
+			"behavior": "scripted",
+			"transform": {
+				"position": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"yaw_deg": 0.0
+			}
+		}
+	],
+	"tracks": [
+		{
+			"actor": "walker",
+			"blocks": [
+				{
+					"id": "a1",
+					"kind": "wait",
+					"duration_s": 0.2
+				},
+				{
+					"id": "a2",
+					"kind": "set_axis",
+					"channel": "move",
+					"vector": [
+						1.0,
+						0.0
+					],
+					"duration_s": 0.5
+				},
+				{
+					"id": "a3",
+					"kind": "set_axis",
+					"channel": "move",
+					"vector": [
+						-0.5,
+						0.5
+					],
+					"duration_s": 0.3
+				},
+				{
+					"id": "a4",
+					"kind": "wait",
+					"duration_s": 70.0
+				}
+			]
+		}
+	],
+	"cameras": {},
+	"expectations": []
+}

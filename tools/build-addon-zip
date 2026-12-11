@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+"""Build the two release zips: the addon (`gateri-replay-<version>.zip`) and the GdUnit4 bridge
+(`gateri-replay-gdunit-<version>.zip`). The bridge extends GdUnit4 classes, so it must never sit inside the addon zip: a
+project without GdUnit4 would print a parse error on every editor start.
+
+  python3 tools/build-addon-zip [--out DIR] [--root DIR]     (Windows: py tools\\build-addon-zip)
+
+The addon zip holds addons/gateri_replay/, the licence, the changelog, docs/ (without docs/design/, which are internal notes; the notes the addon's README names, with the screenshots the step pages show) and examples/
+(the guides link to them). `--root` builds from another folder laid out like this repository (the check builds from a copy). Each
+zip is built from a tracked list, in a fixed order with fixed timestamps, so the same tree gives the same bytes. The build
+refuses a leftover `PILOT:` marker in anything it ships (addon, docs, examples, changelog, root licence), a placeholder licence
+or a missing licence inside the folder it ships. Standard library only.
+"""
+from __future__ import annotations
+
+import argparse
+import subprocess
+import sys
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+STAMP = (2026, 1, 1, 0, 0, 0)
+ADDON = "addons/gateri_replay"
+BRIDGE = "addons/gateri_replay_gdunit"
+GDUNIT_IMPORT = b"extends GdUnit"
+
+
+def tracked(folder: str) -> list[str]:
+    """Every file git tracks under `folder`, as repository-relative posix paths in sorted order. An editor's `.import` files and
+    scratch files are untracked and so never ride along. A `--root` that is not a git checkout (the check's copy, made from tracked
+    files only) has no index, so every file under it is taken."""
+    top = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--show-toplevel"], capture_output=True, text=True)
+    if top.returncode == 0 and Path(top.stdout.strip()).resolve() == ROOT:
+        listed = subprocess.run(["git", "-C", str(ROOT), "ls-files", "-z", "--", folder], capture_output=True, check=True).stdout
+        return sorted(name for name in listed.decode("utf-8").split("\0") if name and (ROOT / name).is_file())
+    base = ROOT / folder
+    return sorted(p.relative_to(ROOT).as_posix() for p in base.rglob("*") if p.is_file())
+
+
+def version() -> str:
+    for line in (ROOT / ADDON / "plugin.cfg").read_text(encoding="utf-8").splitlines():
+        if line.startswith("version="):
+            return line.split("=", 1)[1].strip().strip('"')
+    sys.exit("build-addon-zip: no version in plugin.cfg")
+
+
+def refuse_unfinished(files: list[str], licence: str) -> None:
+    if licence not in files:
+        sys.exit("build-addon-zip: %s has no licence file (%s)" % (licence.rsplit("/", 1)[0], licence))
+    for rel in files:
+        data = (ROOT / rel).read_bytes()
+        if b"PILOT:" in data:
+            sys.exit("build-addon-zip: a PILOT: marker is left in %s" % rel)
+        if rel == licence and b"PLACEHOLDER" in data.upper():
+            sys.exit("build-addon-zip: %s is a placeholder licence" % rel)
+
+
+def write(path: Path, files: list[str]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as archive:
+        for rel in files:
+            info = zipfile.ZipInfo(rel, STAMP)
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = 0o644 << 16
+            archive.writestr(info, (ROOT / rel).read_bytes())
+
+
+def main() -> int:
+    global ROOT
+    parser = argparse.ArgumentParser(description=__doc__.split("\n", 1)[0])
+    parser.add_argument("--out", default=str(ROOT / "tmp" / "release"), help="folder the zips are written to")
+    parser.add_argument("--root", default=str(ROOT), help="a folder laid out like this repository to build from")
+    args = parser.parse_args()
+    out = Path(args.out)
+    ROOT = Path(args.root).resolve()
+    tag = version()
+
+    addon_files = tracked(ADDON)
+    refuse_unfinished(addon_files, ADDON + "/LICENSE.md")
+    docs = [f for f in tracked("docs") if (f.endswith(".md") and f != "docs/ITCH.md" and not f.startswith("docs/design/")) or f.startswith("docs/steps/img/")]
+    examples = tracked("examples")
+    extras = ["LICENSE", "CHANGELOG.md"]
+    # The licence and changelog sit outside the addon folder, so the addon check does not reach them; nothing that ships may hold a marker.
+    for rel in extras + docs + examples:
+        if b"PILOT:" in (ROOT / rel).read_bytes():
+            sys.exit("build-addon-zip: a PILOT: marker is left in %s" % rel)
+    if b"PLACEHOLDER" in (ROOT / "LICENSE").read_bytes().upper():
+        sys.exit("build-addon-zip: LICENSE is a placeholder licence")
+    for rel in addon_files:
+        if rel.endswith(".gd") and GDUNIT_IMPORT in (ROOT / rel).read_bytes():
+            sys.exit("build-addon-zip: %s extends GdUnit4; it belongs in the bridge zip" % rel)
+    write(out / ("gateri-replay-%s.zip" % tag), addon_files + extras + docs + examples)
+
+    bridge_files = tracked(BRIDGE)
+    refuse_unfinished(bridge_files, BRIDGE + "/LICENSE.md")
+    write(out / ("gateri-replay-gdunit-%s.zip" % tag), bridge_files)
+    print("build-addon-zip: wrote %s and %s" % (out / ("gateri-replay-%s.zip" % tag), out / ("gateri-replay-gdunit-%s.zip" % tag)))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

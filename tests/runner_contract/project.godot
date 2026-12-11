@@ -1,0 +1,12 @@
+; The runner contract's project: a copy of addons/gateri_replay/ and nothing else.
+; No game code, no autoload.
+config_version=5
+
+[application]
+
+config/name="Gateri Replay Bare Project"
+config/features=PackedStringArray("4.7")
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/gateri_replay/plugin.cfg")

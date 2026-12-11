@@ -1,0 +1,73 @@
+{
+	"schema_version": 1,
+	"uuid": "7c1d4e92-3b58-4a6f-8e0d-5a9b2f3c6d17",
+	"name": "Bare jump",
+	"description": "One capsule jumps on a recorded key: the edge flow's game.",
+	"tags": [
+		"bare"
+	],
+	"origin": "builtin",
+	"source_uuid": "",
+	"created_utc": "2000-01-01 00:00:00",
+	"modified_utc": "2000-01-01 00:00:00",
+	"runner_version": 1,
+	"stage": {
+		"preset": "none",
+		"options": {}
+	},
+	"clock": {
+		"base_physics_ticks": 60,
+		"gameplay_scale": 1.0,
+		"preserve_precision": true
+	},
+	"seed": 1,
+	"limits": {
+		"max_duration_s": 4.0,
+		"pre_roll_s": 0.1,
+		"post_roll_s": 0.1
+	},
+	"loadout": {},
+	"input_policy": {},
+	"actors": [
+		{
+			"id": "jumper",
+			"role": "player",
+			"actor_kind": "jumper",
+			"team": "player",
+			"behavior": "scripted",
+			"transform": {
+				"position": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"yaw_deg": 0.0
+			}
+		}
+	],
+	"tracks": [
+		{
+			"actor": "jumper",
+			"blocks": [
+				{
+					"id": "a1",
+					"kind": "wait",
+					"duration_s": 0.2
+				},
+				{
+					"id": "a2",
+					"kind": "tap",
+					"channel": "jump",
+					"duration_s": 0.1
+				},
+				{
+					"id": "a3",
+					"kind": "wait",
+					"duration_s": 1.0
+				}
+			]
+		}
+	],
+	"cameras": {},
+	"expectations": []
+}

@@ -1,0 +1,32 @@
+{
+	"schema_version": 1,
+	"uuid": "7a3b9c10-52de-4f6a-8c21-1e0d5b6a7f02",
+	"name": "jitter_best_effort",
+	"origin": "project",
+	"runner_version": 1,
+	"clock": {
+		"base_physics_ticks": 60,
+		"gameplay_scale": 1.0,
+		"preserve_precision": true
+	},
+	"seed": 1,
+	"limits": {
+		"max_duration_s": 6.0,
+		"pre_roll_s": 0.1,
+		"post_roll_s": 0.1
+	},
+	"actors": [
+		{
+			"id": "player",
+			"role": "player",
+			"actor_kind": "random_jitter",
+			"team": "player",
+			"behavior": "scripted"
+		}
+	],
+	"exactness": "best_effort",
+	"tracks": [{"actor": "player", "blocks": [
+		{"id": "a1", "kind": "set_axis", "channel": "move", "vector": [1.0, 0.0], "duration_s": 0.5},
+		{"id": "a3", "kind": "wait", "duration_s": 0.6}
+	]}]
+}

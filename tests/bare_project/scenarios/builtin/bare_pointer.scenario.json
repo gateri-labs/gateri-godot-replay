@@ -1,0 +1,208 @@
+{
+	"schema_version": 1,
+	"uuid": "8a41f6d2-5b07-4c93-a1e8-3d92c7b04f15",
+	"name": "Bare pointer",
+	"description": "A click on a button and a drag of an item between two cells, both through real mouse events.",
+	"tags": [
+		"bare"
+	],
+	"origin": "builtin",
+	"source_uuid": "",
+	"created_utc": "2000-01-01 00:00:00",
+	"modified_utc": "2000-01-01 00:00:00",
+	"runner_version": 2,
+	"stage": {
+		"preset": "none",
+		"options": {}
+	},
+	"clock": {
+		"base_physics_ticks": 60,
+		"gameplay_scale": 1.0,
+		"preserve_precision": true
+	},
+	"seed": 1,
+	"limits": {
+		"max_duration_s": 4.0,
+		"pre_roll_s": 0.1,
+		"post_roll_s": 0.1
+	},
+	"loadout": {},
+	"input_policy": {},
+	"actors": [
+		{
+			"id": "ui",
+			"role": "player",
+			"actor_kind": "pointer",
+			"team": "player",
+			"behavior": "scripted",
+			"transform": {
+				"position": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"yaw_deg": 0.0
+			}
+		}
+	],
+	"tracks": [
+		{
+			"actor": "ui",
+			"blocks": [
+				{
+					"id": "a1",
+					"kind": "set_axis",
+					"channel": "pointer",
+					"pointer": {
+						"position": [
+							30,
+							20
+						]
+					}
+				},
+				{
+					"id": "a2",
+					"kind": "wait",
+					"duration_s": 0.1
+				},
+				{
+					"id": "a3",
+					"kind": "set_axis",
+					"channel": "pointer",
+					"pointer": {
+						"position": [
+							30,
+							20
+						],
+						"buttons": 1
+					}
+				},
+				{
+					"id": "a4",
+					"kind": "wait",
+					"duration_s": 0.05
+				},
+				{
+					"id": "a5",
+					"kind": "set_axis",
+					"channel": "pointer",
+					"pointer": {
+						"position": [
+							30,
+							20
+						],
+						"buttons": 0
+					}
+				},
+				{
+					"id": "a6",
+					"kind": "wait",
+					"duration_s": 0.1
+				},
+				{
+					"id": "a7",
+					"kind": "set_axis",
+					"channel": "pointer",
+					"pointer": {
+						"position": [
+							135,
+							35
+						]
+					}
+				},
+				{
+					"id": "a8",
+					"kind": "wait",
+					"duration_s": 0.05
+				},
+				{
+					"id": "a9",
+					"kind": "set_axis",
+					"channel": "pointer",
+					"pointer": {
+						"position": [
+							135,
+							35
+						],
+						"buttons": 1
+					}
+				},
+				{
+					"id": "a10",
+					"kind": "wait",
+					"duration_s": 0.05
+				},
+				{
+					"id": "a11",
+					"kind": "set_axis",
+					"channel": "pointer",
+					"pointer": {
+						"position": [
+							139,
+							35
+						],
+						"buttons": 1
+					}
+				},
+				{
+					"id": "a12",
+					"kind": "wait",
+					"duration_s": 0.05
+				},
+				{
+					"id": "a13",
+					"kind": "set_axis",
+					"channel": "pointer",
+					"pointer": {
+						"position": [
+							170,
+							35
+						],
+						"buttons": 1
+					}
+				},
+				{
+					"id": "a14",
+					"kind": "wait",
+					"duration_s": 0.05
+				},
+				{
+					"id": "a15",
+					"kind": "set_axis",
+					"channel": "pointer",
+					"pointer": {
+						"position": [
+							225,
+							35
+						],
+						"buttons": 1
+					}
+				},
+				{
+					"id": "a16",
+					"kind": "wait",
+					"duration_s": 0.05
+				},
+				{
+					"id": "a17",
+					"kind": "set_axis",
+					"channel": "pointer",
+					"pointer": {
+						"position": [
+							225,
+							35
+						],
+						"buttons": 0
+					}
+				},
+				{
+					"id": "a18",
+					"kind": "wait",
+					"duration_s": 0.1
+				}
+			]
+		}
+	],
+	"cameras": {},
+	"expectations": []
+}

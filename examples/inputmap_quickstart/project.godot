@@ -1,0 +1,33 @@
+; An ordinary game's input layer: three actions the game reads through the InputMap. Nothing here knows about the toolkit
+; except the host scene setting; the toolkit's addon is copied in by run.sh (or by you: addons/gateri_replay/).
+config_version=5
+
+[application]
+
+config/name="Input Map Quickstart"
+config/features=PackedStringArray("4.7")
+
+[gateri_replay]
+
+host_scene="res://host/host.tscn"
+proof/artifact_root="user://artifacts"
+store/project_root="res://scenarios"
+
+[input]
+
+move_left={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":65,"key_label":0,"unicode":97,"location":0,"echo":false,"script":null)]
+}
+move_right={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":68,"key_label":0,"unicode":100,"location":0,"echo":false,"script":null)]
+}
+jump={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":32,"key_label":0,"unicode":32,"location":0,"echo":false,"script":null)]
+}
+
+[physics]
+
+common/physics_ticks_per_second=60

@@ -1,0 +1,73 @@
+{
+	"schema_version": 1,
+	"uuid": "592a559e-8172-4400-8033-67596ef21d8a",
+	"name": "Bare pointer and keys",
+	"description": "A pointer actor that also declares a key channel: a live take must record the key beside the mouse.",
+	"tags": [
+		"bare"
+	],
+	"origin": "builtin",
+	"source_uuid": "",
+	"created_utc": "2000-01-01 00:00:00",
+	"modified_utc": "2000-01-01 00:00:00",
+	"runner_version": 2,
+	"stage": {
+		"preset": "none",
+		"options": {}
+	},
+	"clock": {
+		"base_physics_ticks": 60,
+		"gameplay_scale": 1.0,
+		"preserve_precision": true
+	},
+	"seed": 1,
+	"limits": {
+		"max_duration_s": 2.0,
+		"pre_roll_s": 0.1,
+		"post_roll_s": 0.1
+	},
+	"loadout": {},
+	"input_policy": {},
+	"actors": [
+		{
+			"id": "ui",
+			"role": "player",
+			"actor_kind": "pointer_keys",
+			"team": "player",
+			"behavior": "scripted",
+			"transform": {
+				"position": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"yaw_deg": 0.0
+			}
+		}
+	],
+	"tracks": [
+		{
+			"actor": "ui",
+			"blocks": [
+				{
+					"id": "a1",
+					"kind": "set_axis",
+					"channel": "pointer",
+					"pointer": {
+						"position": [
+							30,
+							20
+						]
+					}
+				},
+				{
+					"id": "a2",
+					"kind": "wait",
+					"duration_s": 0.1
+				}
+			]
+		}
+	],
+	"cameras": {},
+	"expectations": []
+}

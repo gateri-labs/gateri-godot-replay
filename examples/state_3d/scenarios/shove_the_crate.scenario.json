@@ -1,0 +1,17 @@
+{
+	"schema_version": 1,
+	"uuid": "7a2c4e90-5b1d-4f3a-8c6e-1d9f0a3b5c72",
+	"name": "shove_the_crate",
+	"origin": "project",
+	"runner_version": 1,
+	"clock": {"base_physics_ticks": 60, "gameplay_scale": 1.0, "preserve_precision": true},
+	"seed": 1,
+	"limits": {"max_duration_s": 8.0, "pre_roll_s": 0.1, "post_roll_s": 0.1},
+	"actors": [{"id": "player", "role": "player", "actor_kind": "player", "team": "player", "behavior": "scripted"}],
+	"tracks": [{"actor": "player", "blocks": [
+		{"id": "a1", "kind": "set_axis", "channel": "move", "vector": [1.0, 0.0], "duration_s": 1.2},
+		{"id": "a2", "kind": "hold", "channel": "jump", "duration_s": 0.1},
+		{"id": "a3", "kind": "set_axis", "channel": "move", "vector": [0.8, -0.5], "duration_s": 0.6},
+		{"id": "a4", "kind": "wait", "duration_s": 1.0}
+	]}]
+}

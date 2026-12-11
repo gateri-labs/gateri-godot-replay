@@ -1,0 +1,113 @@
+{
+	"schema_version": 2,
+	"uuid": "c3e1b8d4-6a52-4f07-9b1d-2e84a5f60c93",
+	"name": "Bare UI targets",
+	"description": "Click, drag, double click and scroll by UI target name: a button the scenario spawns this very tick is clicked once the layout has settled.",
+	"tags": [
+		"bare"
+	],
+	"origin": "builtin",
+	"source_uuid": "",
+	"created_utc": "2000-01-01 00:00:00",
+	"modified_utc": "2000-01-01 00:00:00",
+	"runner_version": 2,
+	"stage": {
+		"preset": "none",
+		"options": {}
+	},
+	"clock": {
+		"base_physics_ticks": 60,
+		"gameplay_scale": 1.0,
+		"preserve_precision": true
+	},
+	"seed": 1,
+	"limits": {
+		"max_duration_s": 6.0,
+		"pre_roll_s": 0.1,
+		"post_roll_s": 0.1
+	},
+	"loadout": {},
+	"input_policy": {},
+	"actors": [
+		{
+			"id": "ui",
+			"role": "player",
+			"actor_kind": "pointer",
+			"team": "player",
+			"behavior": "scripted",
+			"transform": {
+				"position": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"yaw_deg": 0.0
+			}
+		}
+	],
+	"tracks": [
+		{
+			"actor": "ui",
+			"blocks": [
+				{
+					"id": "click_count",
+					"kind": "click",
+					"channel": "pointer",
+					"target": "count_button"
+				},
+				{
+					"id": "drag_item",
+					"kind": "drag",
+					"channel": "pointer",
+					"from_target": "slot_0",
+					"to_target": "slot_1",
+					"duration_s": 0.25
+				},
+				{
+					"id": "spawn",
+					"kind": "command",
+					"command": "spawn_late"
+				},
+				{
+					"id": "click_late",
+					"kind": "click",
+					"channel": "pointer",
+					"target": "late_button"
+				},
+				{
+					"id": "double_pad",
+					"kind": "click",
+					"channel": "pointer",
+					"target": "wheel_pad",
+					"offset": [
+						0,
+						-10
+					],
+					"count": 2
+				},
+				{
+					"id": "scroll_pad",
+					"kind": "scroll",
+					"channel": "pointer",
+					"target": "wheel_pad",
+					"wheel": [
+						0,
+						-3
+					]
+				},
+				{
+					"id": "park",
+					"kind": "point",
+					"channel": "pointer",
+					"position": [
+						300,
+						170
+					],
+					"duration_s": 0.05
+				}
+			]
+		}
+	],
+	"cameras": {},
+	"expectations": []
+}

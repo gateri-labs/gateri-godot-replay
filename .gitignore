@@ -1,0 +1,5 @@
+# Engine and tool caches. Nothing generated is committed.
+.cache/
+.godot/
+*.import
+tmp/
